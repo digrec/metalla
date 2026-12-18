@@ -62,6 +62,13 @@ When implementing a feature or unit of work:
 5. **Documentation & ADRs:** Proactively update project documentation (`README.md`, `ROADMAP.md`, `docs/*`). If introducing architectural shifts, new patterns, or core libraries, create an ADR in `docs/adr/` and register it in `docs/adr/README.md`.
 6. **Verify:** Run verification commands (see below).
 
+## 🔧 Build & Android CLI Conventions
+
+- **Android CLI First:** Prefer the `android` CLI over raw SDK/`adb` commands (`android studio version-lookup --project=Metalla <artifacts...>`, `android emulator list`/`start <avd>`, `android run app`, `android layout`). Always reuse existing AVDs; do not create new ones unless requested.
+- **`android run` Build Reference:** Pass the `:app` module path (`android run app` or `android run app?debug`) from repo root; bare `android run` defaults to root project `:` and fails.
+- **Gradle Wrapper Policy:** Keep `gradle/wrapper/gradle-wrapper.properties` aligned with AGP's default Gradle version (matching Android Studio's AGP Upgrade Assistant) rather than upgrading independently.
+- **AGP 9 Minor `compileSdk` DSL:** Configure minor API levels via `compileSdk { version = release(...) { minorApiLevel = ... } }` using `compileSdk` + `compileSdkMinor` in `gradle/libs.versions.toml` (required when libraries like Compose 1.13+ need `37.1+`).
+
 ## ⚡ Verification Commands
 
 Run these checks to verify code integrity:

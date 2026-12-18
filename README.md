@@ -14,7 +14,7 @@ Metalla is a modern Android application for tracking precious metals portfolios 
 
 ## 🛠 Tech Stack
 
-- **Language:** [Kotlin](https://kotlinlang.org/) (2.4.x)
+- **Language:** [Kotlin](https://kotlinlang.org/) (2.5.x)
 - **UI & Theme:** [Jetpack Compose](https://developer.android.com/jetpack/compose) with [Material 3](https://m3.material.io/) (Signature Dark Brand Theme)
 - **Navigation:** [Compose Navigation](https://developer.android.com/guide/navigation/design/type-safety) with **Type-Safe Routes**
 - **Architecture:** Clean Architecture (Domain, Data, Presentation) with Unidirectional Data Flow (UDF) & Type-Driven Error Handling
@@ -42,8 +42,20 @@ Metalla utilizes a consolidated single-module (`:app`) approach that strictly en
 ## 🛠 Getting Started
 
 - **JDK Version:** Java 17 or higher.
-- **Android Studio:** Ladybug or newer.
+- **Android Studio:** Latest stable Android Studio (supporting AGP 9.5+).
 - **Minimum SDK:** API 24 (Android 7.0).
+
+### ▶ Running the App (`android` CLI)
+
+```bash
+# List and start an existing emulator
+android emulator list
+android emulator start <avd-name>
+
+# Build, install, and launch the :app module from repo root
+# (auto-selects when one device is connected; pass --device=<serial> if multiple)
+android run app
+```
 
 ### 🎨 Quality & Verification
 

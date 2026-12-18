@@ -2,6 +2,7 @@ package com.digrec.metalla.testing
 
 import com.digrec.metalla.core.domain.DispatcherProvider
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.TestDispatcher
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 
@@ -10,6 +11,7 @@ import kotlinx.coroutines.test.UnconfinedTestDispatcher
  *
  * Created by Dejan Igrec
  */
+@OptIn(ExperimentalCoroutinesApi::class)
 class TestDispatcherProvider(val testDispatcher: TestDispatcher = UnconfinedTestDispatcher()) :
     DispatcherProvider {
     override val main: CoroutineDispatcher = testDispatcher
