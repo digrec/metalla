@@ -2,6 +2,12 @@
 
 This roadmap outlines the planned evolution of Metalla, prioritizing architectural purity, technical modernization, code quality, and agentic readiness before feature expansion.
 
+> **Roadmap Conventions:**
+> - **Keep categories pure:** Separate `TECH`, `ARCH`, `QUALITY`, `DESIGN`, and `FEATURE` items here; combine them into a single work unit/PR at implementation time when appropriate.
+> - **Append, don't reopen:** Add a new numbered item for follow-up work rather than reopening completed `[x]` items.
+> - **Stay screen-agnostic & doc-synced:** Avoid hardcoding mutable screen names in `ARCH`/`QUALITY` items, and note any impacted `AGENTS.md` or `docs/adr/*` updates.
+> - **Respect schema ordering:** Finalize domain/entity field changes before freezing Room schemas or migrations.
+
 ---
 
 ## 🏗 Summary of Categories & Work Units
@@ -10,9 +16,9 @@ This roadmap outlines the planned evolution of Metalla, prioritizing architectur
 | :--- | :--- | :--- |
 | **TECH** | Build system, dependencies, modern Kotlin APIs, dead code cleanup | **P0 (Immediate)** |
 | **ARCH** | Clean Architecture boundaries, domain purity, data layer scaffolding, UDF | **P0 (Immediate)** |
-| **QUALITY** | Compose UI testing, Room/Repo testing, static analysis & linting | **P1 (High)** |
+| **QUALITY** | Compose UI testing, Room/Repo testing, static analysis, linting & CI | **P1 (High)** |
 | **AGENTIC** | Agent guidelines, architecture decision records, token-efficient docs | **P1 (High)** |
-| **DESIGN** | Material 3 signature dark theme completion, atomic UI components | **P2 (Medium)** |
+| **DESIGN** | Material 3 signature dark theme, atomic UI components, navigation IA | **P2 (Medium)** |
 | **FEATURE** | End-user product capabilities (Holdings -> Live Prices -> Analytics) | **P3 (Planned)** |
 
 ---
@@ -32,6 +38,12 @@ This roadmap outlines the planned evolution of Metalla, prioritizing architectur
   - Add KSP plugin and Room (`room-runtime`, `room-compiler`) to `libs.versions.toml` and `app/build.gradle.kts`.
 - [ ] **TECH-5: Network Client Dependencies**
   - Evaluate and integrate HTTP client dependencies for future live metals price API (Ktor Client or Retrofit + OkHttp with `kotlinx.serialization`).
+- [ ] **TECH-6: Build & Resource Hygiene**
+  - Replace frozen `material-icons-core` / `material-icons-extended` dependencies with Material Symbols vector drawables (`res/drawable/ic_*.xml`).
+  - Remove silent fallback to debug signing in `release` build type.
+  - Clean up empty legacy resource directories (`res/layout`, `res/menu`, `res/navigation`) and replace broken placeholder image in `README.md`.
+- [ ] **TECH-7: User Preferences (`Preferences DataStore`)**
+  - Integrate `androidx.datastore:datastore-preferences` for display currency, preferred weight unit, and app settings.
 
 ---
 
@@ -47,13 +59,21 @@ This roadmap outlines the planned evolution of Metalla, prioritizing architectur
   - Establish `core/data/repository/`: Offline-first repository implementation (`OfflineFirstPortfolioRepository`) backed by Room DAOs.
   - Implement bidirectional mappers (`Entity <-> Domain`).
 - [ ] **ARCH-3: Unidirectional Data Flow (UDF) & UI State Standardization**
-  - Standardize feature ViewModels to expose a single immutable `StateFlow<UiState>` (`HomeUiState`, `DashboardUiState`, `SettingsUiState`).
-  - Standardize UI action dispatch using the `UiAction` pattern (e.g., `fun onAction(action: HomeAction)`).
+  - Standardize all feature ViewModels to expose a single immutable `StateFlow<[Feature]UiState>`.
+  - Standardize UI action dispatch using the `[Feature]UiAction` pattern (e.g., `fun onAction(action: [Feature]UiAction)`).
 - [ ] **ARCH-4: Global Scaffold & Navigation Enhancements**
   - Enhance `MetallaApp` Scaffold with dynamic top bar titles, navigation action callbacks, and a shared `SnackbarHostState`.
   - Define type-safe parameterized destinations for detail screens (e.g., `@Serializable data class ProductDetail(val id: Long)`).
-- [ ] **ARCH-5: Koin Dependency Injection Modularization**
-  - Split `di/Modules.kt` into dedicated modules (`coreModule`, `domainModule`, `dataModule`, `featureModule`).
+  - Adopt adaptive `NavigationSuiteScaffold` to switch between `NavigationBar` and `NavigationRail` across screen sizes.
+- [ ] **ARCH-5: Koin Dependency Injection Modularization & Verification**
+  - Split `di/Modules.kt` into dedicated files (`coreModule`, `domainModule`, `dataModule`, `featureModule`) as UseCases and features grow.
+  - Add `koin-test` module verification (`verify()`) unit test to catch DI wiring issues at test time.
+- [ ] **ARCH-6: Domain Model & Result Ergonomics Refinement**
+  - Finalize domain/entity models before freezing Room v1 schema: add `Product.fineness` (purity), migrate `Product.weight` to `BigDecimal`, introduce typed `CurrencyCode`, clarify unit vs. total `Item.price`, make optional `Supplier` fields nullable, and add `TOLA`/`GRAIN` to `WeightUnit`.
+  - Remove `Loading` from `MetallaResult` (keeping loading strictly in `UiState`), simplify `UseCase` to avoid double-wrapping `MetallaResult`, and sync `ADR-0001` & `AGENTS.md`.
+- [ ] **ARCH-7: Room Persistence Hardening**
+  - Replace `@Insert(OnConflictStrategy.REPLACE)` with `@Upsert` on parent DAOs (`ProductDao`, `SupplierDao`) to avoid `ForeignKey.RESTRICT` delete-on-replace failures.
+  - Enable `exportSchema = true` with `room.schemaLocation` after `ARCH-6` / `FEATURE-1` entity fields are finalized to support automated migration testing.
 
 ---
 
@@ -62,15 +82,16 @@ This roadmap outlines the planned evolution of Metalla, prioritizing architectur
 - [x] **QUALITY-1: Test Suite Cleanup & Template Removal**
   - Remove starter template tests (`ExampleUnitTest.kt`, `ExampleInstrumentedTest.kt`).
 - [ ] **QUALITY-2: Compose UI Component & Screen Testing**
-  - Add Compose UI tests (`createComposeRule()`) verifying stateless `*Content` composables (`HomeContent`, `DashboardContent`, `SettingsContent`, `MetallaAppContent`).
+  - Add Compose UI tests (`createComposeRule()`) verifying stateless `*Content` composables across all screens and `MetallaAppContent`.
 - [x] **QUALITY-3: Data Layer & Room In-Memory Unit Tests**
   - Implement Room in-memory database tests for DAOs (`MetallaDatabaseTest`).
   - Implement repository unit tests using MockK, Turbine, and test dispatchers (`OfflineFirstPortfolioRepositoryTest`).
   - Implement unit tests for TypeConverters (`ConvertersTest`) and Mappers (`MappersTest`).
 - [ ] **QUALITY-4: Static Analysis (Detekt & Lint)**
   - Integrate Detekt with rules for Compose, Coroutines, and naming conventions.
-- [ ] **QUALITY-5: Local Verification Script**
-  - Create a single verification script (`./scripts/verify.sh`) to run formatting, unit tests, and lint in one step.
+- [ ] **QUALITY-5: Local Verification Script & CI**
+  - Create a single verification script (`./scripts/verify.sh`) to run `ktfmtCheck`, `testDebugUnitTest`, and `lintDebug` in one step.
+  - Add GitHub Actions CI workflow invoking the verification checks on PRs and pushes.
 
 ---
 
@@ -86,16 +107,22 @@ This roadmap outlines the planned evolution of Metalla, prioritizing architectur
   - Document key architectural decisions in `docs/adr/` (ADR-0001 Type-Driven Error Handling, ADR-0002 Offline-First Room Persistence).
 - [x] **AGENTIC-5: Precious Metals Domain Glossary**
   - Domain glossary in `docs/GLOSSARY.md` (troy ounces, fineness, spot prices, bid/ask spreads) to prevent domain mistakes.
+- [x] **AGENTIC-6: Subagent Delegation & Context Hygiene in `AGENTS.md`**
+  - Model-agnostic guidance to delegate broad exploration, boilerplate, and verification grunt work to lightweight/fast subagents while keeping the main session lean.
 
 ---
 
 ## 5. 🎨 UI/UX & Design System (DESIGN)
 
 - [ ] **DESIGN-1: Refine Signature Dark Brand Theme & Complete Color Roles**
-  - Complete Material 3 color role tokens for the signature dark gold theme (`surfaceVariant`, `outline`, `error`, container roles).
-  - Make `Surface` modifier in `MetallaTheme` configurable (avoiding mandatory `fillMaxSize()` in preview subcomponents).
+  - Complete Material 3 color role tokens for the signature dark gold theme (`surfaceContainer*`, `surfaceVariant`, `outline`, `error`, semantic P&L gain/loss, and metal accents for Au/Ag/Pt/Pd).
+  - Build out `Type.kt` typography hierarchy with tabular numerals (`fontFeatureSettings = "tnum"`) for financial figures.
+  - Make `Surface` modifier in `MetallaTheme` configurable (avoiding mandatory `fillMaxSize()` in preview subcomponents) and refine `TopAppBar` to a sleek dark surface.
+  - Configure dark `SystemBarStyle` in `enableEdgeToEdge()`, dark `windowBackground` in `themes.xml`, and `core-splashscreen` to prevent cold-start white flashes.
 - [ ] **DESIGN-2: Reusable Atomic UI Components**
   - Create reusable core components (`MetallaCard`, `MetallaTopAppBar`, `LoadingState`, `ErrorState`, `EmptyState`).
+- [ ] **DESIGN-3: App Information Architecture & Navigation UX**
+  - Replace overlapping `Home` + `Dashboard` tabs with cohesive top-level destinations (`Portfolio`, `Holdings`, `Markets`, `Settings`).
 
 ---
 
@@ -103,8 +130,9 @@ This roadmap outlines the planned evolution of Metalla, prioritizing architectur
 
 - [ ] **FEATURE-1: Portfolio Holdings Management**
   - Add, edit, and delete precious metal items (bars, coins) and associate with products and suppliers.
+  - Support optional lot metadata (`storageLocation`, `serialNumber`, `notes`) and manual spot price entry for offline valuation.
 - [ ] **FEATURE-2: Portfolio Overview & Holding Details UI**
-  - Total portfolio value, weight by metal type (gold, silver, platinum, palladium), and item list.
+  - Total portfolio value, gross and fine/pure weight (`gross × fineness`) by metal type (gold, silver, platinum, palladium), average cost basis per ozt/g, Gold-to-Silver Ratio (GSR), and item list.
 - [ ] **FEATURE-3: Live Metal Price Integration**
   - Integrate live metals spot price API (e.g. GoldAPI, Metals-API).
   - Implement Single Source of Truth (SSOT): network fetches update Room DB, UI strictly observes Room via `Flow`.
@@ -112,7 +140,13 @@ This roadmap outlines the planned evolution of Metalla, prioritizing architectur
   - Periodic background sync via WorkManager; notifications for target spot price alerts.
 - [ ] **FEATURE-5: Historical Performance Charts & Valuation**
   - Historical metal price charts, profit/loss calculations against purchase prices.
-- [ ] **FEATURE-6: Multi-Currency & Data Portability**
-  - Display values in multiple fiat currencies (USD, EUR, GBP, CHF); CSV/JSON portfolio import & export.
+- [ ] **FEATURE-6: Multi-Currency Support**
+  - Display portfolio values in multiple fiat currencies (USD, EUR, GBP, CHF) with FX conversion backed by `TECH-7` preferences and `FEATURE-3` price sync.
+- [ ] **FEATURE-7: Encrypted Backup & Data Portability**
+  - Encrypted local JSON/CSV portfolio backup, import, and export; review `android:allowBackup` manifest policy.
+- [ ] **FEATURE-8: Bundled Bullion Catalog (Seed Data)**
+  - Ship pre-populated common coins and bars (e.g., Maple Leaf, Krugerrand, American Eagle, standard bars) for fast 2-tap holding entry.
+- [ ] **FEATURE-9: Privacy & Security**
+  - Discreet Mode (1-tap balance masking) and optional Biometric App Lock.
 
 
