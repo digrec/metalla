@@ -28,7 +28,7 @@ fun HomeScreen(
 @Composable
 fun HomeContent(
     uiState: HomeUiState,
-    onAction: (HomeUiAction) -> Unit,
+    @Suppress("UnusedParameter") onAction: (HomeUiAction) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {

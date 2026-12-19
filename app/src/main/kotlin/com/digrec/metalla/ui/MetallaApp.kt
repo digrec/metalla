@@ -118,7 +118,7 @@ fun MetallaAppContent(
 
 @Preview(showBackground = true)
 @Composable
-fun MetallaAppPreview() {
+private fun MetallaAppPreview() {
     MetallaTheme {
         MetallaAppContent(
             currentDestination = null,

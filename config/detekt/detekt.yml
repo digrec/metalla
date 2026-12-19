@@ -1,0 +1,46 @@
+# Detekt 2.0 configuration for Metalla (overrides on top of buildUponDefaultConfig = true)
+# Formatting is handled exclusively by ktfmt; this config focuses on
+# correctness, coroutines, Compose best practices, and architecture guardrails.
+
+naming:
+  FunctionNaming:
+    ignoreAnnotated: ['Composable']
+
+complexity:
+  LongParameterList:
+    ignoreAnnotated: ['Composable']
+  LongMethod:
+    ignoreAnnotated: ['Composable']
+
+style:
+  MagicNumber:
+    ignoreEnums: true
+    ignoreAnnotated: ['Preview']
+    excludes: ['**/test/**', '**/androidTest/**', '**/*.kts']
+  UnusedPrivateFunction:
+    ignoreAnnotated: ['Preview']
+  ForbiddenImport:
+    active: true
+    forbiddenImports:
+      - value: 'android.util.Log'
+        reason: 'Use Timber for logging instead of android.util.Log.'
+      - value: 'android.util.Log.*'
+        reason: 'Use Timber for logging instead of android.util.Log.'
+      - value: 'java.util.logging.*'
+        reason: 'Use Timber for logging instead of java.util.logging.'
+      - value: 'androidx.compose.material.icons.*'
+        reason: 'Use local Material Symbols vector drawables (res/drawable/ic_*.xml) instead of material-icons.'
+      - value: 'kotlinx.coroutines.Dispatchers'
+        reason: 'Inject DispatcherProvider instead of referencing Dispatchers directly.'
+      - value: 'kotlinx.coroutines.Dispatchers.*'
+        reason: 'Inject DispatcherProvider instead of referencing Dispatchers directly.'
+    excludes: ['**/core/domain/DispatcherProvider.kt', '**/test/**', '**/androidTest/**']
+
+exceptions:
+  TooGenericExceptionThrown:
+    excludes: ['**/test/**', '**/androidTest/**']
+
+Compose:
+  active: true
+  Material2:
+    active: true

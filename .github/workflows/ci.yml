@@ -27,11 +27,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Set up JDK 17
+      - name: Set up JDK 21
         uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: "17"
+          java-version: "21"
 
       # Accept SDK licenses so AGP can auto-download compileSdk 37.2 if missing on runner
       - name: Accept Android SDK licenses
@@ -41,17 +41,18 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v6
 
-      # --continue reports all check failures (format, tests, lint) in one run
+      # --continue reports all check failures (format, detekt, tests, lint) in one run
       - name: Run verification suite
         run: ./gradlew verify --continue
 
-      # Preserve Android Lint and unit test reports when a check fails
+      # Preserve Android Lint, Detekt, and unit test reports when a check fails
       - name: Upload verification reports on failure
         if: failure()
         uses: actions/upload-artifact@v7
         with:
           name: verification-reports
           path: |
+            app/build/reports/detekt/
             app/build/reports/lint-results-debug.*
             app/build/reports/tests/testDebugUnitTest/
           if-no-files-found: ignore

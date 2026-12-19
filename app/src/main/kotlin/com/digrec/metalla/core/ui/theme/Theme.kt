@@ -22,13 +22,16 @@ private val MetallaColorScheme =
     )
 
 @Composable
-fun MetallaTheme(content: @Composable () -> Unit) {
+fun MetallaTheme(
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
+) {
     MaterialTheme(
         colorScheme = MetallaColorScheme,
         typography = Typography,
     ) {
         Surface(
-            modifier = Modifier.fillMaxSize(),
+            modifier = modifier.fillMaxSize(),
             content = content,
         )
     }

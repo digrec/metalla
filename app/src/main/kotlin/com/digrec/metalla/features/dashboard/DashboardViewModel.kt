@@ -7,10 +7,12 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 /** Created by Dejan Igrec */
-class DashboardViewModel(private val dispatcherProvider: DispatcherProvider) : ViewModel() {
+class DashboardViewModel(
+    @Suppress("UnusedPrivateProperty") private val dispatcherProvider: DispatcherProvider,
+) : ViewModel() {
 
     private val _uiState = MutableStateFlow(DashboardUiState())
     val uiState: StateFlow<DashboardUiState> = _uiState.asStateFlow()
 
-    fun onAction(action: DashboardUiAction) = Unit
+    fun onAction(@Suppress("UnusedParameter") action: DashboardUiAction) = Unit
 }

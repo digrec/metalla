@@ -27,6 +27,7 @@ abstract class FlowUseCase<in P, R>(private val coroutineDispatcher: CoroutineDi
  */
 abstract class UseCase<in P, R>(private val coroutineDispatcher: CoroutineDispatcher) {
 
+    @Suppress("TooGenericExceptionCaught")
     suspend operator fun invoke(parameters: P): MetallaResult<R> {
         return try {
             withContext(coroutineDispatcher) {

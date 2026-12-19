@@ -12,6 +12,7 @@ import kotlinx.coroutines.flow.Flow
  * Provides reactive [Flow] streams and suspend operations for [Product]s, [Supplier]s, and [Item]
  * holdings. Uses type-driven error handling ([MetallaResult]) across all APIs.
  */
+@Suppress("TooManyFunctions")
 interface PortfolioRepository {
 
     // --- Products ---

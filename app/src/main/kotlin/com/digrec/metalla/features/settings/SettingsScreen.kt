@@ -28,7 +28,7 @@ fun SettingsScreen(
 @Composable
 fun SettingsContent(
     uiState: SettingsUiState,
-    onAction: (SettingsUiAction) -> Unit,
+    @Suppress("UnusedParameter") onAction: (SettingsUiAction) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {

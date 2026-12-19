@@ -1,5 +1,7 @@
 package com.digrec.metalla.core.domain
 
+import kotlinx.coroutines.CancellationException
+
 /**
  * A generic class that holds a value with its loading status.
  *
@@ -50,11 +52,14 @@ inline fun <T, R> MetallaResult<T>.map(transform: (T) -> R): MetallaResult<R> {
     }
 }
 
+@Suppress("TooGenericExceptionCaught")
 inline fun <T, R> MetallaResult<T>.mapCatching(transform: (T) -> R): MetallaResult<R> {
     return when (this) {
         is MetallaResult.Success -> {
             try {
                 MetallaResult.Success(transform(data))
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 MetallaResult.Error(e)
             }

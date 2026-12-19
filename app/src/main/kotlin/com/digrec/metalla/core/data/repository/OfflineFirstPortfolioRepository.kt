@@ -20,6 +20,7 @@ import kotlinx.coroutines.withContext
 import timber.log.Timber
 
 /** Offline-first implementation of [PortfolioRepository] backed by Room DAOs. */
+@Suppress("TooManyFunctions")
 class OfflineFirstPortfolioRepository(
     private val productDao: ProductDao,
     private val supplierDao: SupplierDao,
@@ -153,6 +154,7 @@ class OfflineFirstPortfolioRepository(
         itemDao.deleteItemById(id)
     }
 
+    @Suppress("TooGenericExceptionCaught")
     private suspend inline fun <T> safeCall(crossinline action: suspend () -> T): MetallaResult<T> =
         withContext(dispatcherProvider.io) {
             try {

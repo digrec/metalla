@@ -28,7 +28,7 @@ fun DashboardScreen(
 @Composable
 fun DashboardContent(
     uiState: DashboardUiState,
-    onAction: (DashboardUiAction) -> Unit,
+    @Suppress("UnusedParameter") onAction: (DashboardUiAction) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {

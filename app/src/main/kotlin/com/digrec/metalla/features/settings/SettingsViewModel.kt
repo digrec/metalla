@@ -8,7 +8,9 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 /** Created by Dejan Igrec */
-class SettingsViewModel(private val dispatcherProvider: DispatcherProvider) : ViewModel() {
+class SettingsViewModel(
+    @Suppress("UnusedPrivateProperty") private val dispatcherProvider: DispatcherProvider,
+) : ViewModel() {
 
     private val _uiState =
         MutableStateFlow(
@@ -18,5 +20,5 @@ class SettingsViewModel(private val dispatcherProvider: DispatcherProvider) : Vi
         )
     val uiState: StateFlow<SettingsUiState> = _uiState.asStateFlow()
 
-    fun onAction(action: SettingsUiAction) = Unit
+    fun onAction(@Suppress("UnusedParameter") action: SettingsUiAction) = Unit
 }

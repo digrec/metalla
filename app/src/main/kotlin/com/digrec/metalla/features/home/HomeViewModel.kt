@@ -7,10 +7,12 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 /** Created by Dejan Igrec */
-class HomeViewModel(private val dispatcherProvider: DispatcherProvider) : ViewModel() {
+class HomeViewModel(
+    @Suppress("UnusedPrivateProperty") private val dispatcherProvider: DispatcherProvider,
+) : ViewModel() {
 
     private val _uiState = MutableStateFlow(HomeUiState())
     val uiState: StateFlow<HomeUiState> = _uiState.asStateFlow()
 
-    fun onAction(action: HomeUiAction) = Unit
+    fun onAction(@Suppress("UnusedParameter") action: HomeUiAction) = Unit
 }

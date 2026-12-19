@@ -1,7 +1,9 @@
+import com.android.build.api.variant.HostTestBuilder
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     alias(libs.plugins.android.application)
+    alias(libs.plugins.detekt)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.ksp)
@@ -9,6 +11,12 @@ plugins {
 }
 
 ktfmt { kotlinLangStyle() }
+
+detekt {
+    buildUponDefaultConfig = true
+    parallel = true
+    config.setFrom(rootProject.file("config/detekt/detekt.yml"))
+}
 
 android {
     namespace = "com.digrec.metalla"
@@ -58,13 +66,29 @@ android {
         compose = true
         buildConfig = true
     }
+    testOptions { unitTests { isIncludeAndroidResources = true } }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
     }
 }
 
-kotlin { compilerOptions { jvmTarget.set(JvmTarget.JVM_17) } }
+androidComponents {
+    beforeVariants { variantBuilder ->
+        // Keep ui-test-manifest strictly debug-only; Robolectric Compose tests run on debug
+        // variant.
+        if (variantBuilder.buildType != "debug") {
+            variantBuilder.hostTests[HostTestBuilder.UNIT_TEST_TYPE]?.enable = false
+        }
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_21)
+        allWarningsAsErrors.set(true)
+    }
+}
 
 dependencies {
     // AndroidX
@@ -95,10 +119,15 @@ dependencies {
     // Timber
     implementation(libs.timber)
 
-    // JUnit
+    // Static Analysis
+    detektPlugins(libs.compose.rules.detekt)
+
+    // JUnit & Robolectric Compose UI Tests
+    @Suppress("AvoidDuplicateDependencies") testImplementation(libs.androidx.compose.ui.test.junit4)
     testImplementation(libs.junit)
     testImplementation(libs.koin.android.test)
     testImplementation(libs.mockk)
+    testImplementation(libs.robolectric)
     testImplementation(libs.turbine)
     testImplementation(libs.kotlinx.coroutines.test)
 
@@ -106,6 +135,7 @@ dependencies {
     androidTestImplementation(platform(libs.androidx.compose.bom.get()))
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
+    @Suppress("AvoidDuplicateDependencies")
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
