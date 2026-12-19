@@ -62,6 +62,11 @@ When implementing a feature or unit of work:
 5. **Documentation & ADRs:** Proactively update project documentation (`README.md`, `ROADMAP.md`, `docs/*`). If introducing architectural shifts, new patterns, or core libraries, create an ADR in `docs/adr/` and register it in `docs/adr/README.md`.
 6. **Verify:** Run verification commands (see below).
 
+## 🤖 Agent Execution & Context Hygiene
+
+- **Right-Sized Subagents:** Keep the main session lean and focused on architecture, decisions, and synthesis. Delegate broad codebase exploration, repetitive/boilerplate edits, and routine test or verification grunt work to subagents running on the fastest, most cost-efficient model tier suited to the task (never hardcode specific model names).
+- **Direct for Quick Lookups:** Handle simple 1–2 file reads or targeted edits directly in the main session without spawning unnecessary subagents.
+
 ## 🔧 Build & Android CLI Conventions
 
 - **Android CLI First:** Prefer the `android` CLI over raw SDK/`adb` commands (`android studio version-lookup --project=Metalla <artifacts...>`, `android emulator list`/`start <avd>`, `android run app`, `android layout`). Always reuse existing AVDs; do not create new ones unless requested.
