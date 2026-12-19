@@ -38,9 +38,9 @@ This roadmap outlines the planned evolution of Metalla, prioritizing architectur
   - Add KSP plugin and Room (`room-runtime`, `room-compiler`) to `libs.versions.toml` and `app/build.gradle.kts`.
 - [ ] **TECH-5: Network Client Dependencies**
   - Evaluate and integrate HTTP client dependencies for future live metals price API (Ktor Client or Retrofit + OkHttp with `kotlinx.serialization`).
-- [ ] **TECH-6: Build & Resource Hygiene**
+- [x] **TECH-6: Build & Resource Hygiene**
   - Replace frozen `material-icons-core` / `material-icons-extended` dependencies with Material Symbols vector drawables (`res/drawable/ic_*.xml`).
-  - Remove silent fallback to debug signing in `release` build type.
+  - Remove silent fallback to debug signing in `release` build type (and add a debug-signed `staging` build type for local R8-minified testing).
   - Clean up empty legacy resource directories (`res/layout`, `res/menu`, `res/navigation`) and replace broken placeholder image in `README.md`.
 - [ ] **TECH-7: User Preferences (`Preferences DataStore`)**
   - Integrate `androidx.datastore:datastore-preferences` for display currency, preferred weight unit, and app settings.
@@ -89,9 +89,9 @@ This roadmap outlines the planned evolution of Metalla, prioritizing architectur
   - Implement unit tests for TypeConverters (`ConvertersTest`) and Mappers (`MappersTest`).
 - [ ] **QUALITY-4: Static Analysis (Detekt & Lint)**
   - Integrate Detekt with rules for Compose, Coroutines, and naming conventions.
-- [ ] **QUALITY-5: Local Verification Script & CI**
-  - Create a single verification script (`./scripts/verify.sh`) to run `ktfmtCheck`, `testDebugUnitTest`, and `lintDebug` in one step.
-  - Add GitHub Actions CI workflow invoking the verification checks on PRs and pushes.
+- [x] **QUALITY-5: Local Verification Task & CI**
+  - Add a root Gradle `verify` lifecycle task (`./gradlew verify`) running `ktfmtCheck`, `testDebugUnitTest`, `lintDebug`, and `compileDebugAndroidTestKotlin` in one invocation.
+  - Add GitHub Actions CI workflow (`.github/workflows/ci.yml`) invoking `./gradlew verify --continue` on PRs and pushes to `master`.
 
 ---
 

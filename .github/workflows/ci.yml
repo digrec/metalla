@@ -1,0 +1,57 @@
+name: Android CI
+
+on:
+  push:
+    branches: [ master, main ]
+  pull_request:
+    branches: [ master, main ]
+  # Allow manual runs from the GitHub Actions tab
+  workflow_dispatch:
+
+# Cancel stale runs when new commits are pushed to the same branch/PR
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# Least-privilege token scope (read-only repo access)
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      # Accept SDK licenses so AGP can auto-download compileSdk 37.2 if missing on runner
+      - name: Accept Android SDK licenses
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+
+      # Handles Gradle user home & build caching automatically
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      # --continue reports all check failures (format, tests, lint) in one run
+      - name: Run verification suite
+        run: ./gradlew verify --continue
+
+      # Preserve Android Lint and unit test reports when a check fails
+      - name: Upload verification reports on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification-reports
+          path: |
+            app/build/reports/lint-results-debug.*
+            app/build/reports/tests/testDebugUnitTest/
+          if-no-files-found: ignore

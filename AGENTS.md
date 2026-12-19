@@ -44,6 +44,7 @@ com.digrec.metalla/
   - `[Feature]Content`: Pure, stateless UI accepting state and lambdas.
 - **Previews:** Always provide `@Preview` targeting the stateless `[Feature]Content` wrapped in `MetallaTheme`.
 - **Compose Stability:** Ensure UI state classes are `@Immutable` or `@Stable`. Avoid instantiating lambdas or objects inside composable loops.
+- **Icons:** Use local Material Symbols vector drawables (`res/drawable/ic_*.xml`) loaded via `painterResource(...)`; do not add `material-icons-core` or `material-icons-extended`.
 
 ## 🧪 Testing Guidelines
 
@@ -70,7 +71,7 @@ When implementing a feature or unit of work:
 ## 🔧 Build & Android CLI Conventions
 
 - **Android CLI First:** Prefer the `android` CLI over raw SDK/`adb` commands (`android studio version-lookup --project=Metalla <artifacts...>`, `android emulator list`/`start <avd>`, `android run app`, `android layout`). Always reuse existing AVDs; do not create new ones unless requested.
-- **`android run` Build Reference:** Pass the `:app` module path (`android run app` or `android run app?debug`) from repo root; bare `android run` defaults to root project `:` and fails.
+- **`android run` Build Reference:** Pass the `:app` module path (`android run app` or `android run 'app?assembleStaging'` — quote `?` in zsh) from repo root; bare `android run` defaults to root project `:` and fails.
 - **Gradle Wrapper Policy:** Keep `gradle/wrapper/gradle-wrapper.properties` aligned with AGP's default Gradle version (matching Android Studio's AGP Upgrade Assistant) rather than upgrading independently.
 - **AGP 9 Minor `compileSdk` DSL:** Configure minor API levels via `compileSdk { version = release(...) { minorApiLevel = ... } }` using `compileSdk` + `compileSdkMinor` in `gradle/libs.versions.toml` (required when libraries like Compose 1.13+ need `37.1+`).
 
@@ -78,10 +79,9 @@ When implementing a feature or unit of work:
 
 Run these checks to verify code integrity:
 ```bash
-./gradlew ktfmtCheck           # Check code formatting
-./gradlew testDebugUnitTest    # Run all unit tests
-./gradlew lintDebug            # Run Android Lint
-./gradlew check                # Comprehensive check
+./gradlew verify               # Full local & CI verification (ktfmtCheck, testDebugUnitTest, lintDebug, compileDebugAndroidTestKotlin)
+./gradlew ktfmtFormat          # Auto-format Kotlin code
+./gradlew check                # Comprehensive Gradle check
 ```
 
 ## 📦 Git Commits

@@ -2,7 +2,7 @@
 
 Metalla is a modern Android application for tracking precious metals portfolios (Gold, Silver, Platinum, Palladium). It adheres strictly to Modern Android Development (MAD) practices and Clean Architecture principles, featuring a signature premium dark brand theme.
 
-![App Screenshot](https://via.placeholder.com/360x640?text=Metalla+UI+Premium+Gold)
+<img src="docs/images/screenshot_home.png" alt="Metalla Home Screen" width="280" />
 
 ## 🚀 Features
 
@@ -55,27 +55,21 @@ android emulator start <avd-name>
 # Build, install, and launch the :app module from repo root
 # (auto-selects when one device is connected; pass --device=<serial> if multiple)
 android run app
+
+# Or build, install, and launch the R8-minified staging build locally (debug-signed)
+android run 'app?assembleStaging'
 ```
 
 ### 🎨 Quality & Verification
 
-Code formatting and test verification commands:
+Run the full local verification suite (same checks as GitHub Actions CI):
 
 ```bash
+# Run formatting check, unit tests, Android Lint, and androidTest compilation
+./gradlew verify
+
 # Format code using ktfmt (official Kotlin conventions)
 ./gradlew ktfmtFormat
-
-# Check code formatting without applying changes
-./gradlew ktfmtCheck
-
-# Run unit test suite
-./gradlew testDebugUnitTest
-
-# Compile instrumented Android tests (Room in-memory DB tests)
-./gradlew compileDebugAndroidTestKotlin
-
-# Run Android Lint
-./gradlew lintDebug
 ```
 
 ## 🤖 Agentic Development
