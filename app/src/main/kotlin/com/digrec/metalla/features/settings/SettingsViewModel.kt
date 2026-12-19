@@ -10,8 +10,13 @@ import kotlinx.coroutines.flow.asStateFlow
 /** Created by Dejan Igrec */
 class SettingsViewModel(private val dispatcherProvider: DispatcherProvider) : ViewModel() {
 
-    private val _appVersion =
-        MutableStateFlow("v${BuildConfig.VERSION_NAME}+${BuildConfig.VERSION_CODE}")
+    private val _uiState =
+        MutableStateFlow(
+            SettingsUiState(
+                appVersion = "v${BuildConfig.VERSION_NAME}+${BuildConfig.VERSION_CODE}",
+            ),
+        )
+    val uiState: StateFlow<SettingsUiState> = _uiState.asStateFlow()
 
-    val appVersion: StateFlow<String> = _appVersion.asStateFlow()
+    fun onAction(action: SettingsUiAction) = Unit
 }

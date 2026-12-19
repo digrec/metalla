@@ -9,6 +9,8 @@ import kotlinx.coroutines.flow.asStateFlow
 /** Created by Dejan Igrec */
 class DashboardViewModel(private val dispatcherProvider: DispatcherProvider) : ViewModel() {
 
-    private val _text = MutableStateFlow("Dashboard Screen")
-    val text: StateFlow<String> = _text.asStateFlow()
+    private val _uiState = MutableStateFlow(DashboardUiState())
+    val uiState: StateFlow<DashboardUiState> = _uiState.asStateFlow()
+
+    fun onAction(action: DashboardUiAction) = Unit
 }

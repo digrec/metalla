@@ -58,16 +58,16 @@ This roadmap outlines the planned evolution of Metalla, prioritizing architectur
   - Establish `core/domain/repository/`: Domain repository interface (`PortfolioRepository`) with type-driven error handling (`MetallaResult`).
   - Establish `core/data/repository/`: Offline-first repository implementation (`OfflineFirstPortfolioRepository`) backed by Room DAOs.
   - Implement bidirectional mappers (`Entity <-> Domain`).
-- [ ] **ARCH-3: Unidirectional Data Flow (UDF) & UI State Standardization**
+- [x] **ARCH-3: Unidirectional Data Flow (UDF) & UI State Standardization**
   - Standardize all feature ViewModels to expose a single immutable `StateFlow<[Feature]UiState>`.
   - Standardize UI action dispatch using the `[Feature]UiAction` pattern (e.g., `fun onAction(action: [Feature]UiAction)`).
 - [ ] **ARCH-4: Global Scaffold & Navigation Enhancements**
   - Enhance `MetallaApp` Scaffold with dynamic top bar titles, navigation action callbacks, and a shared `SnackbarHostState`.
   - Define type-safe parameterized destinations for detail screens (e.g., `@Serializable data class ProductDetail(val id: Long)`).
   - Adopt adaptive `NavigationSuiteScaffold` to switch between `NavigationBar` and `NavigationRail` across screen sizes.
-- [ ] **ARCH-5: Koin Dependency Injection Modularization & Verification**
-  - Split `di/Modules.kt` into dedicated files (`coreModule`, `domainModule`, `dataModule`, `featureModule`) as UseCases and features grow.
-  - Add `koin-test` module verification (`verify()`) unit test to catch DI wiring issues at test time.
+- [x] **ARCH-5: Koin Dependency Injection Modularization & Verification**
+  - Split `di/Modules.kt` into dedicated files (`coreModule`, `domainModule`, `dataModule`, `featureModule`, composed via `appModule`) as UseCases and features grow.
+  - Add `koin-android-test` module verification (`androidVerify()`) unit test to catch DI wiring issues at test time.
 - [ ] **ARCH-6: Domain Model & Result Ergonomics Refinement**
   - Finalize domain/entity models before freezing Room v1 schema: add `Product.fineness` (purity), migrate `Product.weight` to `BigDecimal`, introduce typed `CurrencyCode`, clarify unit vs. total `Item.price`, make optional `Supplier` fields nullable, and add `TOLA`/`GRAIN` to `WeightUnit`.
   - Remove `Loading` from `MetallaResult` (keeping loading strictly in `UiState`), simplify `UseCase` to avoid double-wrapping `MetallaResult`, and sync `ADR-0001` & `AGENTS.md`.

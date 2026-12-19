@@ -17,22 +17,29 @@ fun SettingsScreen(
     modifier: Modifier = Modifier,
     viewModel: SettingsViewModel = koinViewModel(),
 ) {
-    val appVersion by viewModel.appVersion.collectAsStateWithLifecycle()
-    SettingsContent(appVersion = appVersion, modifier = modifier)
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    SettingsContent(
+        uiState = uiState,
+        onAction = viewModel::onAction,
+        modifier = modifier,
+    )
 }
 
 @Composable
 fun SettingsContent(
-    appVersion: String,
+    uiState: SettingsUiState,
+    onAction: (SettingsUiAction) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        Text(text = appVersion)
+        Text(text = uiState.appVersion)
     }
 }
 
 @Preview(showBackground = true)
 @Composable
-fun SettingsScreenPreview() {
-    MetallaTheme { SettingsContent(appVersion = "v1.0.0+1") }
+private fun SettingsScreenPreview() {
+    MetallaTheme {
+        SettingsContent(uiState = SettingsUiState(appVersion = "v1.0.0+1"), onAction = {})
+    }
 }

@@ -17,22 +17,27 @@ fun HomeScreen(
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = koinViewModel(),
 ) {
-    val text by viewModel.text.collectAsStateWithLifecycle()
-    HomeContent(text = text, modifier = modifier)
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    HomeContent(
+        uiState = uiState,
+        onAction = viewModel::onAction,
+        modifier = modifier,
+    )
 }
 
 @Composable
 fun HomeContent(
-    text: String,
+    uiState: HomeUiState,
+    onAction: (HomeUiAction) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        Text(text = text)
+        Text(text = uiState.title)
     }
 }
 
 @Preview(showBackground = true)
 @Composable
-fun HomeScreenPreview() {
-    MetallaTheme { HomeContent(text = "Home Preview") }
+private fun HomeScreenPreview() {
+    MetallaTheme { HomeContent(uiState = HomeUiState(title = "Home Preview"), onAction = {}) }
 }

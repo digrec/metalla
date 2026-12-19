@@ -9,6 +9,8 @@ import kotlinx.coroutines.flow.asStateFlow
 /** Created by Dejan Igrec */
 class HomeViewModel(private val dispatcherProvider: DispatcherProvider) : ViewModel() {
 
-    private val _text = MutableStateFlow("Home Screen")
-    val text: StateFlow<String> = _text.asStateFlow()
+    private val _uiState = MutableStateFlow(HomeUiState())
+    val uiState: StateFlow<HomeUiState> = _uiState.asStateFlow()
+
+    fun onAction(action: HomeUiAction) = Unit
 }

@@ -2,24 +2,28 @@ package com.digrec.metalla.features.home
 
 import app.cash.turbine.test
 import com.digrec.metalla.testing.MainDispatcherRule
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 
 /** Created by Dejan Igrec */
-@OptIn(ExperimentalCoroutinesApi::class)
 class HomeViewModelTest {
 
     @get:Rule val mainDispatcherRule = MainDispatcherRule()
 
-    private val viewModel = HomeViewModel(mainDispatcherRule.dispatcherProvider)
+    private lateinit var viewModel: HomeViewModel
+
+    @Before
+    fun setUp() {
+        viewModel = HomeViewModel(mainDispatcherRule.dispatcherProvider)
+    }
 
     @Test
-    fun `text should initially be Home Screen`() = runTest {
-        viewModel.text.test {
-            assertEquals("Home Screen", awaitItem())
+    fun `uiState should initially have Home Screen title`() = runTest {
+        viewModel.uiState.test {
+            assertEquals(HomeUiState(title = "Home Screen"), awaitItem())
             cancelAndIgnoreRemainingEvents()
         }
     }

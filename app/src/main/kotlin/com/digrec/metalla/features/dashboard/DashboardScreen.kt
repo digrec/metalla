@@ -17,22 +17,29 @@ fun DashboardScreen(
     modifier: Modifier = Modifier,
     viewModel: DashboardViewModel = koinViewModel(),
 ) {
-    val text by viewModel.text.collectAsStateWithLifecycle()
-    DashboardContent(text = text, modifier = modifier)
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    DashboardContent(
+        uiState = uiState,
+        onAction = viewModel::onAction,
+        modifier = modifier,
+    )
 }
 
 @Composable
 fun DashboardContent(
-    text: String,
+    uiState: DashboardUiState,
+    onAction: (DashboardUiAction) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        Text(text = text)
+        Text(text = uiState.title)
     }
 }
 
 @Preview(showBackground = true)
 @Composable
-fun DashboardScreenPreview() {
-    MetallaTheme { DashboardContent(text = "Dashboard Preview") }
+private fun DashboardScreenPreview() {
+    MetallaTheme {
+        DashboardContent(uiState = DashboardUiState(title = "Dashboard Preview"), onAction = {})
+    }
 }
