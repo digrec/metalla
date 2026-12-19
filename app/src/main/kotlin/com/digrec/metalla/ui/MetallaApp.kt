@@ -1,13 +1,11 @@
 package com.digrec.metalla.ui
 
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Dashboard
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -22,7 +20,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.NavDestination
@@ -67,16 +65,16 @@ fun MetallaAppContent(
 ) {
     val items = remember {
         listOf(
-            NavigationItem(MetallaDestination.Home, R.string.title_home, Icons.Default.Home),
+            NavigationItem(MetallaDestination.Home, R.string.title_home, R.drawable.ic_home),
             NavigationItem(
                 MetallaDestination.Dashboard,
                 R.string.title_dashboard,
-                Icons.Default.Dashboard,
+                R.drawable.ic_dashboard,
             ),
             NavigationItem(
                 MetallaDestination.Settings,
                 R.string.title_settings,
-                Icons.Default.Settings,
+                R.drawable.ic_settings,
             ),
         )
     }
@@ -105,7 +103,7 @@ fun MetallaAppContent(
                             it.hasRoute(item.destination::class)
                         } == true
                     NavigationBarItem(
-                        icon = { Icon(item.icon, contentDescription = null) },
+                        icon = { Icon(painterResource(item.iconRes), contentDescription = null) },
                         label = { Text(stringResource(item.resourceId)) },
                         selected = selected,
                         onClick = { onNavigate(item.destination) },
@@ -138,6 +136,6 @@ fun MetallaAppPreview() {
 
 private data class NavigationItem(
     val destination: MetallaDestination,
-    val resourceId: Int,
-    val icon: ImageVector,
+    @StringRes val resourceId: Int,
+    @DrawableRes val iconRes: Int,
 )
