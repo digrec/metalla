@@ -1,7 +1,7 @@
 package com.digrec.metalla
 
 import android.app.Application
-import com.digrec.metalla.di.Modules
+import com.digrec.metalla.di.appModule
 import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger
 import org.koin.core.context.startKoin
@@ -17,11 +17,7 @@ class App : Application() {
         startKoin {
             androidLogger(if (BuildConfig.DEBUG) Level.ERROR else Level.NONE)
             androidContext(this@App)
-            modules(
-                Modules.coreModule,
-                Modules.dataModule,
-                Modules.viewModelModule,
-            )
+            modules(appModule)
         }
 
         if (BuildConfig.DEBUG) {

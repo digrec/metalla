@@ -15,14 +15,14 @@ com.digrec.metalla/
 │   └── util/          # Shared utilities (Timber logging, dispatchers)
 ├── features/[name]/   # [Feature]Screen (stateful), [Feature]Content (stateless), [Feature]ViewModel, UiState, UiAction
 ├── ui/                # App shell (MainActivity, MetallaApp, MetallaNavHost, MetallaDestination)
-└── di/                # Koin modules (Modules.kt)
+└── di/                # Koin modules (AppModule, CoreModule, DomainModule, DataModule, FeatureModule)
 ```
 
 ### Layer Rules
 - **Domain Layer:** Pure Kotlin only. **Never import `android.*`** (no Android resource IDs like `drawableId`). Use `Instant` for timestamps and `BigDecimal` / integer cents for money. Use typed enums (`MetalType`, `ProductForm`) instead of raw Strings. See [GLOSSARY.md](docs/GLOSSARY.md).
 - **Data Layer:** Implements Domain repository interfaces. Network DTOs and Room Entities are private to Data and must be mapped to/from Domain models.
 - **Presentation Layer:** Interacts with Domain strictly via UseCases or Repositories. Consumes and renders Domain models.
-- **DI:** Use [Koin](https://insert-koin.io/). Register in `di/Modules.kt` (`singleOf`, `viewModelOf`).
+- **DI:** Use [Koin](https://insert-koin.io/). Register bindings in the matching `di/` module (`CoreModule`, `DomainModule`, `DataModule`, `FeatureModule`) using constructor DSL (`singleOf`, `factoryOf`, `viewModelOf`) and keep `KoinModulesTest` passing.
 
 ## 📝 Coding Standards & Patterns
 

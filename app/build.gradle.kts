@@ -97,6 +97,7 @@ dependencies {
 
     // JUnit
     testImplementation(libs.junit)
+    testImplementation(libs.koin.android.test)
     testImplementation(libs.mockk)
     testImplementation(libs.turbine)
     testImplementation(libs.kotlinx.coroutines.test)

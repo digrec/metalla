@@ -23,7 +23,7 @@ Metalla is a modern Android application for tracking precious metals portfolios 
 - **Serialization & Date/Time:** [Kotlinx Serialization](https://github.com/Kotlin/kotlinx.serialization) & [Kotlinx DateTime](https://github.com/Kotlin/kotlinx-datetime)
 - **Persistence:** [Room Database](https://developer.android.com/training/data-storage/room) with [KSP](https://github.com/google/ksp)
 - **Logging:** [Timber](https://github.com/JakeWharton/timber)
-- **Testing:** [MockK](https://mockk.io/), [Turbine](https://github.com/cashapp/turbine), AndroidX Room In-Memory Testing, Compose UI Test JUnit4
+- **Testing:** [MockK](https://mockk.io/), [Turbine](https://github.com/cashapp/turbine), Koin Test (`androidVerify`), AndroidX Room In-Memory Testing, Compose UI Test JUnit4
 - **Formatting:** [ktfmt](https://github.com/facebook/ktfmt) (Kotlinlang style)
 
 ## 📂 Project Structure
