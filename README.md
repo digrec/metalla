@@ -23,8 +23,8 @@ Metalla is a modern Android application for tracking precious metals portfolios 
 - **Serialization & Date/Time:** [Kotlinx Serialization](https://github.com/Kotlin/kotlinx.serialization) & [Kotlinx DateTime](https://github.com/Kotlin/kotlinx-datetime)
 - **Persistence:** [Room Database](https://developer.android.com/training/data-storage/room) with [KSP](https://github.com/google/ksp)
 - **Logging:** [Timber](https://github.com/JakeWharton/timber)
-- **Testing:** [MockK](https://mockk.io/), [Turbine](https://github.com/cashapp/turbine), Koin Test (`androidVerify`), AndroidX Room In-Memory Testing, Compose UI Test JUnit4
-- **Formatting:** [ktfmt](https://github.com/facebook/ktfmt) (Kotlinlang style)
+- **Testing:** [MockK](https://mockk.io/), [Turbine](https://github.com/cashapp/turbine), Koin Test (`androidVerify`), [Robolectric](https://robolectric.org/) + Compose UI Test JUnit4, AndroidX Room In-Memory Testing
+- **Static Analysis & Formatting:** [Detekt](https://detekt.dev/) (+ [Compose Rules](https://mrmans0n.github.io/compose-rules/)), Android Lint, [ktfmt](https://github.com/facebook/ktfmt) (Kotlinlang style), `-Werror`
 
 ## 📂 Project Structure
 
@@ -41,7 +41,7 @@ Metalla utilizes a consolidated single-module (`:app`) approach that strictly en
 
 ## 🛠 Getting Started
 
-- **JDK Version:** Java 17 or higher.
+- **JDK Version:** Java 21 or higher.
 - **Android Studio:** Latest stable Android Studio (supporting AGP 9.5+).
 - **Minimum SDK:** API 24 (Android 7.0).
 
@@ -65,7 +65,7 @@ android run 'app?assembleStaging'
 Run the full local verification suite (same checks as GitHub Actions CI):
 
 ```bash
-# Run formatting check, unit tests, Android Lint, and androidTest compilation
+# Run formatting check, Detekt, unit & Compose UI tests, Android Lint, and androidTest compilation
 ./gradlew verify
 
 # Format code using ktfmt (official Kotlin conventions)

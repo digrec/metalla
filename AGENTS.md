@@ -35,7 +35,7 @@ com.digrec.metalla/
 - **Logging:** Use `Timber`. Strictly avoid `android.util.Log` and `java.util.logging`.
 - **Theming:** Metalla has a **single signature dark brand theme** (`MetallaTheme`). Keep UI dark-optimized and consistent.
 - **Documentation & ADRs:** Proactively keep project docs (`README.md`, `ROADMAP.md`, `docs/*`) in sync with code changes. Document significant architectural decisions, cross-cutting patterns, or core dependency adoptions in `docs/adr/` and register them in `docs/adr/README.md`.
-- **Formatting:** Enforced via `ktfmt` with `kotlinLangStyle`. Run `./gradlew ktfmtFormat` before committing.
+- **Formatting & Static Analysis:** Formatting is enforced via `ktfmt` (`kotlinLangStyle`); run `./gradlew ktfmtFormat` before committing. Static analysis is enforced via Detekt 2.0 (`config/detekt/detekt.yml`) with Compose rules and `ForbiddenImport` guardrails, Android Lint, and `allWarningsAsErrors = true`.
 
 ## 🎨 Compose & UI Rules
 
@@ -50,7 +50,7 @@ com.digrec.metalla/
 
 - **Unit Tests:** MockK + Turbine + `kotlinx-coroutines-test`.
 - **Dispatchers in Tests:** Always use `MainDispatcherRule` and `TestDispatcherProvider`.
-- **Stateless UI Tests:** Test Compose UI using `createComposeRule()` against stateless `[Feature]Content`.
+- **Stateless UI Tests:** Test Compose UI in `src/test/` using `androidx.compose.ui.test.junit4.v2.createComposeRule()` + Robolectric (`app/src/test/resources/robolectric.properties`) against stateless `[Feature]Content` so CI executes them on every push.
 - **Fakes over Mocks:** For repositories and data sources, prefer test fakes over deep mocking when practical.
 
 ## 📋 Feature Implementation Recipe
@@ -79,7 +79,7 @@ When implementing a feature or unit of work:
 
 Run these checks to verify code integrity:
 ```bash
-./gradlew verify               # Full local & CI verification (ktfmtCheck, testDebugUnitTest, lintDebug, compileDebugAndroidTestKotlin)
+./gradlew verify               # Full local & CI verification (ktfmtCheck, detektDebug, detektDebugUnitTest, testDebugUnitTest, lintDebug, compileDebugAndroidTestKotlin)
 ./gradlew ktfmtFormat          # Auto-format Kotlin code
 ./gradlew check                # Comprehensive Gradle check
 ```

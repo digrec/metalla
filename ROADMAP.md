@@ -81,14 +81,14 @@ This roadmap outlines the planned evolution of Metalla, prioritizing architectur
 
 - [x] **QUALITY-1: Test Suite Cleanup & Template Removal**
   - Remove starter template tests (`ExampleUnitTest.kt`, `ExampleInstrumentedTest.kt`).
-- [ ] **QUALITY-2: Compose UI Component & Screen Testing**
-  - Add Compose UI tests (`createComposeRule()`) verifying stateless `*Content` composables across all screens and `MetallaAppContent`.
+- [x] **QUALITY-2: Compose UI Component & Screen Testing**
+  - Add Compose UI tests (`v2.createComposeRule()` via Robolectric on the JVM so CI executes them on every push) verifying stateless `*Content` composables across all screens and `MetallaAppContent`.
 - [x] **QUALITY-3: Data Layer & Room In-Memory Unit Tests**
   - Implement Room in-memory database tests for DAOs (`MetallaDatabaseTest`).
   - Implement repository unit tests using MockK, Turbine, and test dispatchers (`OfflineFirstPortfolioRepositoryTest`).
   - Implement unit tests for TypeConverters (`ConvertersTest`) and Mappers (`MappersTest`).
-- [ ] **QUALITY-4: Static Analysis (Detekt & Lint)**
-  - Integrate Detekt with rules for Compose, Coroutines, and naming conventions.
+- [x] **QUALITY-4: Static Analysis (Detekt & Lint)**
+  - Integrate Detekt 2.0 (`dev.detekt`) with `io.nlopez.compose.rules:detekt` Compose rules, Coroutines/naming rules, and `ForbiddenImport` guardrails (`Timber`-only, `DispatcherProvider`-only, Material Symbols-only) in `config/detekt/detekt.yml`, enable `allWarningsAsErrors = true`, and wire type-resolved `:app:detektDebug` & `:app:detektDebugUnitTest` into `./gradlew verify` & CI.
 - [x] **QUALITY-5: Local Verification Task & CI**
   - Add a root Gradle `verify` lifecycle task (`./gradlew verify`) running `ktfmtCheck`, `testDebugUnitTest`, `lintDebug`, and `compileDebugAndroidTestKotlin` in one invocation.
   - Add GitHub Actions CI workflow (`.github/workflows/ci.yml`) invoking `./gradlew verify --continue` on PRs and pushes to `master`.
